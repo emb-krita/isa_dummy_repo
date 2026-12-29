@@ -1,10 +1,10 @@
-# ISA test fixture
+# ISA test fixture.
 
 A simulation-only Intelligent Speed Assist (ISA) warning for the SWE.1-SWE.3
 agent proof of concept. The fixture processes synthetic speed samples. It does
 not connect to a vehicle, determine road limits, or control speed.
 
-## Run the tests
+## Run the tests.
 
 From this directory with Python 3.10 or later:
 
@@ -18,7 +18,7 @@ On GitHub, the `ISA CI` workflow runs the same command on pushes to `main` and
 pull requests targeting `main`. After the first run, require the
 `ISA unit tests` check and a human review in the `main` branch rules.
 
-## SWE.2 architecture
+## SWE.2 architecture.
 
 | Component | Responsibility |
 | --- | --- |
