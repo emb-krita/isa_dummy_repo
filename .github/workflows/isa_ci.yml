@@ -21,3 +21,7 @@ jobs:
         with:
           python-version: '3.13'
       - run: python -B -m unittest -v
+      - name: Verify live GitHub read
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -B github_reader.py "$GITHUB_REPOSITORY" --ref main --requirement "Show the speed limit in the warning."
