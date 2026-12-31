@@ -16,6 +16,10 @@ class EvaluateSpeedTests(unittest.TestCase):
     def test_missing_limit_produces_no_warning(self) -> None:
         self.assertIsNone(evaluate_speed(120, None))
 
+    def test_same_speed_is_compared_with_each_supplied_limit(self) -> None:
+        self.assertIsNotNone(evaluate_speed(80, 70))
+        self.assertIsNone(evaluate_speed(80, 90))
+
     def test_zero_is_valid_for_speed_and_limit(self) -> None:
         self.assertIsNone(evaluate_speed(0, 0))
         self.assertEqual(evaluate_speed(1, 0), "Speed limit exceeded")
