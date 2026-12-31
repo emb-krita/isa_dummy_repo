@@ -8,7 +8,8 @@ class EvaluateSpeedTests(unittest.TestCase):
         for speed, expected in (
             (49, None),
             (50, None),
-            (51, "Speed limit exceeded"),
+            (51, "Speed limit exceeded: 51 km/h (limit: 50 km/h)"),
+            (67, "Speed limit exceeded: 67 km/h (limit: 50 km/h)"),
         ):
             with self.subTest(speed=speed):
                 self.assertEqual(evaluate_speed(speed, 50), expected)
@@ -18,7 +19,10 @@ class EvaluateSpeedTests(unittest.TestCase):
 
     def test_zero_is_valid_for_speed_and_limit(self) -> None:
         self.assertIsNone(evaluate_speed(0, 0))
-        self.assertEqual(evaluate_speed(1, 0), "Speed limit exceeded")
+        self.assertEqual(
+            evaluate_speed(1, 0),
+            "Speed limit exceeded: 1 km/h (limit: 0 km/h)",
+        )
 
     def test_invalid_speed_is_reported_even_when_limit_is_missing(self) -> None:
         with self.assertRaisesRegex(ValueError, "speed_kmh"):
@@ -37,6 +41,12 @@ class EvaluateSpeedTests(unittest.TestCase):
                     evaluate_speed(50, value)
 
     def test_simulated_samples_are_independent(self) -> None:
-        self.assertEqual(evaluate_speed(51, 50), "Speed limit exceeded")
+        self.assertEqual(
+            evaluate_speed(51, 50),
+            "Speed limit exceeded: 51 km/h (limit: 50 km/h)",
+        )
         self.assertIsNone(evaluate_speed(49, 50))
-        self.assertEqual(evaluate_speed(51, 50), "Speed limit exceeded")
+        self.assertEqual(
+            evaluate_speed(51, 50),
+            "Speed limit exceeded: 51 km/h (limit: 50 km/h)",
+        )
