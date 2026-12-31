@@ -15,4 +15,6 @@ def evaluate_speed(speed_kmh: int, limit_kmh: int | None) -> str | None:
         return None
 
     _validate_kmh("limit_kmh", limit_kmh)
-    return OVERSPEED_WARNING if speed_kmh > limit_kmh else None
+    if speed_kmh > limit_kmh:
+        return f"{OVERSPEED_WARNING}: {speed_kmh} km/h (limit: {limit_kmh} km/h)"
+    return None
